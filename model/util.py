@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from self_attention import SelfAttention
+from model.attention import SelfAttention, CrossAttention
 from config import modelConfig
 
 class RMSNorm(nn.Module):
@@ -39,18 +39,3 @@ class SwiGLU(nn.Module):
         x = self.down_proj(x)
 
         return self.dropout(x)
-
-class Transformer(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.norm1 = RMSNorm(modelConfig.d_model)
-        self.norm2 = RMSNorm(modelConfig.d_model)
-        self.attn = SelfAttention()
-        self.mlp = SwiGLU()
-
-    def forward(self, x):
-        x = x + self.attn(self.norm1(x))
-        x = x + self.mlp(self.norm2(x))
-        return x
-
-
