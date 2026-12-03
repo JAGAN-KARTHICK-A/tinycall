@@ -18,7 +18,7 @@ class RoPE(nn.Module):
         assert modelConfig.head_dim%2 == 0
 
         inv_freq = 1.0 / (
-            modelConfig.base ** (
+            modelConfig.rope_base ** (
                 torch.arange(0, modelConfig.head_dim, 2).float() / modelConfig.head_dim
             )
         )
