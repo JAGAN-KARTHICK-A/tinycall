@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from model.model import TinyCall
+from model import TinyCall
 from config import modelConfig
 
 

@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from model.attention import SelfAttention, CrossAttention
 from config import modelConfig
 
 class RMSNorm(nn.Module):

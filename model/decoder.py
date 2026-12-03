@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from model.attention import SelfAttention, CrossAttention
+from attention import SelfAttention, CrossAttention
 from embedding import Embedding
 from util import RMSNorm, SwiGLU
 
