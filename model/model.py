@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
 
-from model.decoder import Decoder
-from model.encoder import Encoder
+from decoder import Decoder
+from encoder import Encoder
 
 from config import modelConfig
 
